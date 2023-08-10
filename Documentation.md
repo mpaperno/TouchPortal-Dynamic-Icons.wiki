@@ -5,6 +5,11 @@ Many new actions and features have been added in recent versions which are not y
 
 See also the [Examples](Examples) page.
 
+---
+<details open>
+<summary>Table of Contents</summary>
+
+- [Plugin Settings](#plugin-settings)
 - [Available Actions](#available-actions)
   - [Draw - Simple Round Gauge](#draw---simple-round-gauge)
     - [Properties](#properties)
@@ -15,11 +20,38 @@ See also the [Examples](Examples) page.
     - [Image Notes](#image-notes)
 - [General Information](#general-information)
 
+</details>
 
+
+---
+---
+
+## Plugin Settings
+
+![Plugin Settings](images/plugin-settings.png)
+
+* **Default Icon Size** - Size of non-layered icon images, created with single "Draw" actions, in pixels. For layered icons the size can be specified per-icon.
+* **Default Image File Path** - Base directory to use when loading image files specified using a relative path.
+  When left empty, the default is Touch Portal's configuration, or "data," directory for the current user (this path is shown in TP's _Settings -> Info_ window).
+* **Enable GPU Rendering by Default** - Enables or disables using hardware acceleration (GPU), when available, for generating icon images.
+    * The value should be one of: _yes_, _true_, _1_, or _enable_ to enable GPU usage, anything else to disable.
+
+    This setting can be also be overridden per layered icon, in the "Generate" action.
+
+    When disabled, all image drawing/rendering happens on the CPU, which may be slower and/or produce slightly different results in some cases.
+    GPU rendering is only supported on some hardware/OS/drivers, and is disabled on others regardless of this setting.
+
+    Note that at least some CPU will be used when generating icons in any case, most notably for image file loading and final output PNG compression.
+
+    Changing this setting does _not_ affect any icons already generated (to reset, either delete icons with _Plugin Actions_ action or restart the plugin from the settings screen).
+
+---
+---
 ## Available Actions
 
 ![Action List](images/actions/action-list.png)
 
+---
 ### Draw - Simple Round Gauge
 
 ![Simple Round Gauge](images/actions/SimpleRoundGauge-Action.png)
@@ -36,6 +68,7 @@ See also the [Examples](Examples) page.
 * Background Color:  pick a color any color, if you want no background, set Opacity to 0 in the color selector
 * Direction: clockwise|counter clockwise - which way do you want the gauge to go around the circle.
 
+---
 ### Draw - Simple Bar Graph
 
 ![Simple Bar Graph](images/actions/SimpleBarGraph-Action.png)
@@ -48,6 +81,7 @@ See also the [Examples](Examples) page.
 * Value: the value you want to represent - percentage 0 - 100
 * Bar Width: 10px (default) - any number of pixels you want the bar graph to look like, 1-256 px
 
+---
 ### Draw - Image
 
 ![Image Stack](images/actions/Image-Action.png)
@@ -60,7 +94,7 @@ In other words is allows for some basic animation effects using any image files 
 * **Icon Name**: Can be any unique name for this image, it will become the State created by the plugin.
 * **Image File**: Path to an image file. This can be a full (absolute) path on your system, or relative.
   * Relative paths are resolved according to this plugin's "Default Image Files Path" setting in Touch Portal.
-    By default this is your user's Touch Portal "data" directory.
+    By default this is your user's Touch Portal "data" directory (see [Settings](#plugin-settings) section for details).
     This means a relative path with default settings gets you to the base data folder, so for example
   "_iconpacks/Touch Portal Essentials Classics/CameraWhite.png_" gets an image from one of the default icon packs.
   * Supported image formats are: PNG, JPEG, SVG, GIF, WebP, TIFF, AVIF
@@ -111,6 +145,8 @@ In other words is allows for some basic animation effects using any image files 
   3. The cache is cleared with the provided plugin action: _Dynamic Icons -> System Actions -> Clear the Source Image Cache_
   4. The plugin (or Touch Portal) is restarted.
 
+---
+---
 ## General Information
 
 * **Math operations in action value fields.**<br />
