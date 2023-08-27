@@ -28,22 +28,40 @@ See also the [Examples](Examples) page.
 
 ## Plugin Settings
 
-![Plugin Settings](images/plugin-settings.png)
+![Plugin Settings](images/plugin-settings.png?10200)
 
 * **Default Icon Size** - Size of non-layered icon images, created with single "Draw" actions, in pixels. For layered icons the size can be specified per-icon.
+  * This can be set to a single value for both width and height (eg. `128`) or separate values using `<width> x <height>` or `<width>, <height>` format (eg. `128 x 256` or `128, 256`).
+
 * **Default Image File Path** - Base directory to use when loading image files specified using a relative path.
   When left empty, the default is Touch Portal's configuration, or "data," directory for the current user (this path is shown in TP's _Settings -> Info_ window).
+
 * **Enable GPU Rendering by Default** - Enables or disables using hardware acceleration (GPU), when available, for generating icon images.
-    * The value should be one of: _yes_, _true_, _1_, or _enable_ to enable GPU usage, anything else to disable.
+  * Enter a `1` (one) to enable GPU usage, `0` (zero) to disable.
 
-    This setting can be also be overridden per layered icon, in the "Generate" action.
+  This setting can be also be overridden per layered icon, in the "Generate" action.
 
-    When disabled, all image drawing/rendering happens on the CPU, which may be slower and/or produce slightly different results in some cases.
-    GPU rendering is only supported on some hardware/OS/drivers, and is disabled on others regardless of this setting.
+  When disabled, all image drawing/rendering happens on the CPU, which may be slower and/or produce slightly different results in some cases.
+  GPU rendering is only supported on some hardware/OS/drivers, and is disabled on others regardless of this setting.
 
-    Note that at least some CPU will be used when generating icons in any case, most notably for image file loading and final output PNG compression.
+  Note that at least some CPU will be used when generating icons in any case, most notably for image file loading and final output PNG compression.
 
-    Changing this setting does _not_ affect any icons already generated (to reset, either delete icons with _Plugin Actions_ action or restart the plugin from the settings screen).
+  Changing this setting does _not_ affect any icons already generated (to reset, either delete icons with _Plugin Actions_ action or restart the plugin from the settings screen).
+
+* **Default Output Image Compression Level** -
+  Sets or disables the default image compression level of generated icons.
+  * This can be set to a number between `1` (low compression) and `9` (high compression),
+  or `0` (zero) to disable compression entirely.
+
+  This option can be also be overridden per icon, in the "Generate" action.
+
+  Compression affects the final image data size which will be sent to the TP device for display. The higher the compression level, the smaller the final size.
+  However, compression uses CPU resources, proportional to the compression level (higher level means more CPU use) and may produce lower quality images.
+
+  Large image data sizes may impact the performance of the connected TP device to the point that it becomes unusable due to the lag.
+  This setting can be adjusted to fine-tune the impact of dynamic icon generation on your computer vs. efficient delivery of images to the TP device.
+
+  Changing this setting does _not_ affect any icons already generated (to reset, either delete icons with _Plugin Actions_ action or restart the plugin from the settings screen).
 
 ---
 ---
