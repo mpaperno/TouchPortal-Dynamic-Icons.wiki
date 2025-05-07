@@ -2,3 +2,5 @@
 
 * [Documentation](Documentation)
 * [Examples](Examples)
+* [File Output Options](File-Output-Options)
+* [Using Custom Scripts](Custom-Scripts)
