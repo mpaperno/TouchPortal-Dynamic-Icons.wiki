@@ -11,13 +11,14 @@ See also the [Examples](Examples) page.
 
 - [Plugin Settings](#plugin-settings)
 - [Available Actions](#available-actions)
-  - [Draw - Simple Round Gauge](#draw---simple-round-gauge)
+  - [Simple Round Gauge](#simple-round-gauge)
     - [Properties](#properties)
-  - [Draw - Simple Bar Graph](#draw---simple-bar-graph)
+  - [Simple Bar Graph](#simple-bar-graph)
     - [Properties](#properties-1)
-  - [Draw - Image](#draw---image)
+  - [Image](#image)
     - [Properties](#properties-2)
     - [Image Notes](#image-notes)
+  - [Run Custom Script](#run-custom-script)
 - [General Information](#general-information)
 
 </details>
@@ -28,25 +29,11 @@ See also the [Examples](Examples) page.
 
 ## Plugin Settings
 
-![Plugin Settings](images/plugin-settings.png?10200)
-
 * **Default Icon Size** - Size of non-layered icon images, created with single "Draw" actions, in pixels. For layered icons the size can be specified per-icon.
   * This can be set to a single value for both width and height (eg. `128`) or separate values using `<width> x <height>` or `<width>, <height>` format (eg. `128 x 256` or `128, 256`).
 
-* **Default Image File Path** - Base directory to use when loading image files specified using a relative path.
+* **Default Image Files Path** - Base directory to use when loading image files specified using a relative path.
   When left empty, the default is Touch Portal's configuration, or "data," directory for the current user (this path is shown in TP's _Settings -> Info_ window).
-
-* **Enable GPU Rendering by Default** - Enables or disables using hardware acceleration (GPU), when available, for generating icon images.
-  * Enter a `1` (one) to enable GPU usage, `0` (zero) to disable.
-
-  This setting can be also be overridden per layered icon, in the "Generate" action.
-
-  When disabled, all image drawing/rendering happens on the CPU, which may be slower and/or produce slightly different results in some cases.
-  GPU rendering is only supported on some hardware/OS/drivers, and is disabled on others regardless of this setting.
-
-  Note that at least some CPU will be used when generating icons in any case, most notably for image file loading and final output PNG compression.
-
-  Changing this setting does _not_ affect any icons already generated (to reset, either delete icons with _Plugin Actions_ action or restart the plugin from the settings screen).
 
 * **Default Output Image Compression Level** -
   Sets or disables the default image compression level of generated icons.
@@ -63,31 +50,46 @@ See also the [Examples](Examples) page.
 
   Changing this setting does _not_ affect any icons already generated (to reset, either delete icons with _Plugin Actions_ action or restart the plugin from the settings screen).
 
+* **Default Output Image Quality**
+  Sets the default image color quality of generated and compressed icons. The final image will have the lowest number of colors needed to achieve the specified quality.
+
+  The number of colors affects the final image data size which will be sent to the TP device for display. Using fewer colors produces smaller images, but possibly at the expense of image quality.
+
+  This option can be also be overridden per icon when using layers. It has no effect on icons generated with compression disabled entirely.
+
+* **Maximum Image Compression Threads**
+  Sets the maximum number of parallel CPU threads used for image compression. A value of "default" (or zero) will use half the available CPU threads (modern CPUs can typically run 2 threads per physical CPU core). When specifying a setting, this should be a number between 1 and the maximum number of threads a CPU can process in parallel.
+
+* **Maximum Image Generator Threads**
+  Sets the maximum number of parallel threads used for image generation (rendering). A value of "default" (or zero) will use half the available CPU threads (modern CPUs can typically run 2 threads per physical CPU core). When specifying a setting, this should be a number between 1 and the maximum number of threads a CPU can process in parallel.
+
 ---
 ---
 ## Available Actions
 
-![Action List](images/actions/action-list.png)
+![Action List](images/actions/action-list.png)<br>
+(Actions list as of plugin version 1.3 as shown in TP v 4.4)
 
 ---
-### Draw - Simple Round Gauge
+### Simple Round Gauge
 
 ![Simple Round Gauge](images/actions/SimpleRoundGauge-Action.png)
 
 #### Properties
-* Name: Can be any unique name for this image, it will become the State created by the plugin
-* Shadow: On or Off - do you want a light shadow behind your round gauge
-* Shadow Color: pick a color any color, only will display if Shadow is On
-* Indicator Color: Color of the main round gauge indicator
-* Highlight: On or Off - do you want a slight glow/highlight around the round guage (same color as indicator)
-* Starting At Degree: 180 (default) - can be any number 0 - 360, 0 is right middle of circle
-* Value: the value you want to represent - precentage 0 - 100
-* Cap Style: butt|round|square - What do you want the end of the indicator to look like (round looks best)
-* Background Color:  pick a color any color, if you want no background, set Opacity to 0 in the color selector
-* Direction: clockwise|counter clockwise - which way do you want the gauge to go around the circle.
+* Name: Can be any unique name for this image, it will become the State created by the plugin.
+* Indicator Color: Color of the main round gauge indicator.
+* Highlight: On or Off - do you want a slight glow/highlight around the round guage (same color as indicator).
+* Starting At Degree: 180 (default) - can be any number between -360 and 360, with 0° pointing east (to the right of the circle).
+* To Value: the value you want to represent - a precentage between -100 and +100.
+* Bar Width: Set the width of the indicator bar, in either pixels or percentage of overall icon size
+* Cap Style: butt|round|square - What do you want the end of the indicator to look like (round looks best).
+* Diameter: Sets the overall size of the drawn gauge as a percentage of the total icon size.
+* Direction: clockwise, counter clockwise, or automatic - which way do you want the gauge to go around the circle. In "auto" mode the gauge will draw clockwise for positive values and counter clockwise for negative values.
+* Background Color:  pick a color any color, if you want no background, set Opacity to 0 in the color selector.
+* Shadow Color: pick a color any color, of if you want no shadow, set Opacity to 0 in the color selector.
 
 ---
-### Draw - Simple Bar Graph
+### Simple Bar Graph
 
 ![Simple Bar Graph](images/actions/SimpleBarGraph-Action.png)
 
@@ -100,7 +102,7 @@ See also the [Examples](Examples) page.
 * Bar Width: 10px (default) - any number of pixels you want the bar graph to look like, 1-256 px
 
 ---
-### Draw - Image
+### Image
 
 ![Image Stack](images/actions/Image-Action.png)
 
@@ -163,6 +165,13 @@ In other words is allows for some basic animation effects using any image files 
   3. The cache is cleared with the provided plugin action: _Dynamic Icons -> System Actions -> Clear the Source Image Cache_
   4. The plugin (or Touch Portal) is restarted.
 
+### Run Custom Script
+
+![Run Custom Script](images/actions/script.png)
+
+Please see separate documentation section: [Custom Scripts](Custom-Scripts).
+
+
 ---
 ---
 ## General Information
@@ -177,7 +186,7 @@ In other words is allows for some basic animation effects using any image files 
     "regular expressions" (RegEx), and quite a bit more.
     * See the [MSDN JavaScript Operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators)
       for a full reference
-  * Supports JavaScrip's `Math` functions and constants, for rounding, min/max range control, algebra, trigonometry, and more.
+  * Supports JavaScript's `Math` functions and constants, for rounding, min/max range control, algebra, trigonometry, and more.
     * See the [MSDN Math documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)
       for a full reference. Function names must be prefixed with `Math.` as shown in the examples.
   * As a very basic example: A button which requests a new dynamic icon on each press with a random rotation value. After specifying the
@@ -185,7 +194,7 @@ In other words is allows for some basic animation effects using any image files 
     "Math.random()" produces a random number between 0 and 1, which we then multiply by 100 to get a random final value (percentage of 360°).
 
 * Image processing can be quite "expensive" computationally and it is possible to overload even a very fast computer with a lot of image
-  requests at the same time. Having a real GPU (graphics processor) installed will offload some of the work. And remember all that generated
+  requests at the same time. And remember all that generated
   image data has to be sent to TP desktop and _then_ to the client device (possibly over slow WiFi).
   Do _not_ expect miracles. _Do_ use a fast wired connection to your TP client device if you can.
 * **Have fun and experiment!!!**
